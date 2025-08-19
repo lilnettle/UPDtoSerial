@@ -1,0 +1,14 @@
+# /etc/systemd/system/udp-serial-bridge.service
+[Unit]
+Description=UDP to Serial Bridge
+After=network.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 /path/to/your/UpdtoSerial.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
